@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Proceso de Conocimiento</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Patrick+Hand&family=Poppins:wght@400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Poppins', sans-serif;
+            padding: 20px;
+        }
+        
+        .infografia {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '🧠';
+            position: absolute;
+            font-size: 150px;
+            opacity: 0.1;
+            right: -30px;
+            top: -30px;
+        }
+        
+        .header h1 {
+            font-family: 'Caveat', cursive;
+            font-size: 48px;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            color: white;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+        
+        .seccion {
+            padding: 25px;
+            border-bottom: 3px solid #f0f0f0;
+            border-right: 3px solid #f0f0f0;
+            position: relative;
+        }
+        
+        .seccion:nth-child(1) { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); }
+        .seccion:nth-child(2) { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); border-right: none; }
+        .seccion:nth-child(3) { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); }
+        .seccion:nth-child(4) { background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%); border-right: none; }
+        .seccion:nth-child(5) { 
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%); 
+            grid-column: 1 / -1;
+            border-right: none;
+        }
+        .seccion:nth-child(6) { 
+            background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%); 
+            grid-column: 1 / -1;
+            border-bottom: none;
+        }
+        
+        .seccion h2 {
+            font-family: 'Caveat', cursive;
+            font-size: 28px;
+            color: #2d3436;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .seccion h2 .emoji {
+            font-size: 32px;
+        }
+        
+        .compacto {
+            font-size: 13px;
+            line-height: 1.5;
+            color: #2d3436;
+        }
+        
+        .compacto strong {
+            color: #d63031;
+            font-weight: 600;
+        }
+        
+        .mini-lista {
+            margin: 8px 0;
+            padding-left: 15px;
+        }
+        
+        .mini-lista li {
+            margin: 4px 0;
+            font-size: 12px;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.9);
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: 600;
+            margin: 3px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .proceso-linea {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 12px 0;
+            font-size: 11px;
+            text-align: center;
+        }
+        
+        .paso-mini {
+            background: white;
+            padding: 8px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            flex: 1;
+            margin: 0 3px;
+        }
+        
+        .paso-mini .icon {
+            font-size: 24px;
+            margin-bottom: 3px;
+        }
+        
+        .flecha-mini {
+            font-size: 20px;
+            color: #2d3436;
+        }
+        
+        .comparacion {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .comp-box {
+            background: white;
+            padding: 12px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .comp-box h4 {
+            font-size: 14px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .comp-box ul {
+            font-size: 11px;
+            padding-left: 15px;
+            margin: 0;
+        }
+        
+        .comp-box li {
+            margin: 3px 0;
+        }
+        
+        .destacado-box {
+            background: rgba(255,255,255,0.9);
+            padding: 12px;
+            border-radius: 12px;
+            border-left: 4px solid #d63031;
+            margin: 10px 0;
+            font-size: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .galileo-nota {
+            background: rgba(255,255,255,0.8);
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 11px;
+            margin-top: 10px;
+            font-style: italic;
+            border: 2px dashed #636e72;
+        }
+        
+        .caracteristicas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin: 10px 0;
+        }
+        
+        .conclusion {
+            background: #2d3436;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        
+        .conclusion strong {
+            color: #ffeaa7;
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="infografia">
+        <div class="header">
+            <h1>El Proceso de Conocimiento</h1>
+            <p>Análisis epistemológico del proceso pedagógico</p>
+        </div>
+        
+        <div class="grid-container">
+            <!-- Sección 1 -->
+            <div class="seccion">
+                <h2><span class="emoji">🔄</span> Naturaleza del Conocimiento</h2>
+                <div class="compacto">
+                    <p><strong>Es un PROCESO DIALÉCTICO:</strong></p>
+                    <div class="proceso-linea">
+                        <div class="paso-mini">
+                            <div class="icon">👁️</div>
+                            Sensible
+                        </div>
+                        <div class="flecha-mini">⚡</div>
+                        <div class="paso-mini">
+                            <div class="icon">💥</div>
+                            Ruptura
+                        </div>
+                        <div class="flecha-mini">⚡</div>
+                        <div class="paso-mini">
+                            <div class="icon">🧠</div>
+                            Racional
+                        </div>
+                    </div>
+                    <div class="caracteristicas">
+                        <span class="badge">No es lineal</span>
+                        <span class="badge">Implica superación</span>
+                        <span class="badge">Rompe con lo evidente</span>
+                    </div>
+                    <div class="galileo-nota">
+                        💡 <strong>Ejemplo:</strong> Galileo contradijo las evidencias observadas para llegar a la teoría verdadera del movimiento terrestre.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección 2 -->
+            <div class="seccion">
+                <h2><span class="emoji">🔨</span> Carácter Materialista</h2>
+                <div class="compacto">
+                    <p><strong>Criterio realista de verdad:</strong></p>
+                    <ul class="mini-lista">
+                        <li>✓ Se debe <strong>empezar por la realidad</strong></li>
+                        <li>✓ Requiere <strong>contacto directo</strong> con fenómenos</li>
+                        <li>✓ <strong>La práctica determina</strong> la verdad</li>
+                        <li>✓ El conocimiento es <strong>anterior a su constitución</strong></li>
+                    </ul>
+                    <div class="destacado-box">
+                        <strong>PRINCIPIO:</strong> "La verdad de todo conocimiento es la práctica: la práctica determina la verdad del conocimiento"
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección 3 -->
+            <div class="seccion">
+                <h2><span class="emoji">👁️</span> Empirismo vs Ciencia</h2>
+                <div class="compacto">
+                    <div class="comparacion">
+                        <div class="comp-box" style="background: #ffe5e5;">
+                            <h4>❌ EMPIRISMO</h4>
+                            <ul>
+                                <li>Pensamiento pasivo</li>
+                                <li>Solo recibe datos</li>
+                                <li>Se queda en apariencias</li>
+                                <li>Subjetivismo</li>
+                            </ul>
+                        </div>
+                        <div class="comp-box" style="background: #e5ffe5;">
+                            <h4>✅ CIENCIA</h4>
+                            <ul>
+                                <li>Pensamiento activo</li>
+                                <li>Transforma datos</li>
+                                <li>Descubre estructuras</li>
+                                <li>Objetividad</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <p style="margin-top: 10px; font-size: 11px;"><strong>Clave:</strong> Las causas NO se captan directamente. Se necesita transformación de lo sensible.</p>
+                </div>
+            </div>
+            
+            <!-- Sección 4 -->
+            <div class="seccion">
+                <h2><span class="emoji">⚙️</span> Transformación Científica</h2>
+                <div class="compacto">
+                    <p><strong>¿Por qué transformar?</strong></p>
+                    <ul class="mini-lista">
+                        <li>• La realidad está <strong>estructurada</strong></li>
+                        <li>• Sólo captamos <strong>movimiento aparente</strong></li>
+                        <li>• Las <strong>relaciones de causalidad</strong> están ocultas</li>
+                        <li>• Se ven consecuencias, NO causas</li>
+                    </ul>
+                    <div class="destacado-box">
+                        La investigación debe <strong>descubrir el movimiento real</strong> que está oculto por el aparente o por la confusión en que se presentan los fenómenos.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección 5 -->
+            <div class="seccion">
+                <h2><span class="emoji">🔬</span> Proceso de Investigación Científica</h2>
+                <div class="compacto">
+                    <p><strong>OBJETIVO:</strong> Explicar la realidad (relación causalidad)</p>
+                    <div class="proceso-linea" style="margin: 15px 0;">
+                        <div class="paso-mini">
+                            <div class="icon">👀</div>
+                            <strong>1.</strong> Observar apariencias
+                        </div>
+                        <div class="flecha-mini">→</div>
+                        <div class="paso-mini">
+                            <div class="icon">🔍</div>
+                            <strong>2.</strong> Descubrir movimiento real
+                        </div>
+                        <div class="flecha-mini">→</div>
+                        <div class="paso-mini">
+                            <div class="icon">🧩</div>
+                            <strong>3.</strong> Reconstruir orden real
+                        </div>
+                        <div class="flecha-mini">→</div>
+                        <div class="paso-mini">
+                            <div class="icon">💡</div>
+                            <strong>4.</strong> Explicar causas
+                        </div>
+                    </div>
+                    <div class="caracteristicas">
+                        <span class="badge">Busca explicación</span>
+                        <span class="badge">Trabaja con criterios</span>
+                        <span class="badge">Pregunta "por qué"</span>
+                        <span class="badge">Rompe con el caos aparente</span>
+                    </div>
+                    <p style="margin-top: 10px;"><strong>Detrás del cambio caótico</strong> hay un orden riguroso que funciona matemáticamente. El proceso consiste en <strong>descubrir cómo funciona la realidad</strong>.</p>
+                </div>
+            </div>
+            
+            <!-- Sección 6 -->
+            <div class="seccion">
+                <h2><span class="emoji">🎯</span> Origen del Conocimiento del Objeto</h2>
+                <div class="compacto">
+                    <p><strong>Fuentes para iniciar el proceso:</strong></p>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 10px 0;">
+                        <div style="background: white; padding: 10px; border-radius: 8px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                            <div style="font-size: 24px;">💭</div>
+                            <strong style="font-size: 11px;">Opiniones vulgares</strong>
+                        </div>
+                        <div style="background: white; padding: 10px; border-radius: 8px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                            <div style="font-size: 24px;">📚</div>
+                            <strong style="font-size: 11px;">Estudios previos</strong>
+                        </div>
+                        <div style="background: white; padding: 10px; border-radius: 8px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                            <div style="font-size: 24px;">🌍</div>
+                            <strong style="font-size: 11px;">Realidad concreta</strong>
+                        </div>
+                    </div>
+                    <div class="destacado-box">
+                        <strong>IMPORTANTE:</strong> No sólo las opiniones vulgares pueden servir para este proceso, también los estudios previos sobre lo real. El <strong>texto en contexto</strong> puede servir como medio para iniciar el proceso de conocimiento.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="conclusion">
+            <p><strong>✨ CONCLUSIÓN CLAVE ✨</strong></p>
+            <p>El conocimiento científico NO surge de la simple observación pasiva, sino de un <strong>proceso activo de TRANSFORMACIÓN</strong> que va de los efectos observables hacia las <strong>CAUSAS profundas</strong> que explican la existencia de los fenómenos. La práctica es el criterio último de verdad.</p>
+        </div>
+    </div>
+</body>
+</html>
